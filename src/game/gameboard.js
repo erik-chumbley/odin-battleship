@@ -10,7 +10,12 @@ export default class Gameboard {
   }
 
   #isValidPlacement(length, row, col, isHorizontal) {
-    if (row < 0 || col < 0 || row >= this.size || col >= this.size) {
+    if (
+      row < 0 ||
+      col < 0 ||
+      row >= this.size ||
+      col >= this.size
+    ) {
       return false;
     }
 
@@ -37,5 +42,42 @@ export default class Gameboard {
 
     this.ships.push(ship);
     return true;
+  }
+
+  receiveAttack(row, col) {
+    const key = `${row},${col}`;
+    if (
+      row < 0 ||
+      col < 0 ||
+      row >= this.size ||
+      col >= this.size ||
+      this.attackedCoords.has(key)
+    ) {
+      return { valid: false, result: 'invalid' };
+    }
+
+    this.attackedCoords.add(key);
+    const cell = this.board[row][col];
+
+    if (cell === null) {
+      this.missedAttacks.push([row, col]);
+      return { valid: true, result: 'miss' };
+    }
+
+    cell.ship.hit();
+    this.hitAttacks.push([row, col]);
+    return {
+      valid: true,
+      result: cell.ship.isSunk() ? 'sunk' : 'hit',
+      ship: cell.ship,
+    };
+  }
+
+  allShipsSunk() {
+    return this.ships.length > 0 && this.ships.every((ship) => ship.isSunk());
+  }
+
+  hasBeenAttacked(row, col) {
+    return this.attackedCoords.has(`${row},${col}`);
   }
 }

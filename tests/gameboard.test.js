@@ -17,7 +17,7 @@ describe('Gameboard', () => {
     expect(board.board[3][2].ship).toBe(ship2);
   });
 
-  test.skip('prevents out-of-bounds or overlapping placements', () => {
+  test('prevents out-of-bounds or overlapping placements', () => {
     const ship1 = new Ship(3);
     const ship2 = new Ship(3);
     board.placeShip(ship1, 0, 0, true);
@@ -25,7 +25,7 @@ describe('Gameboard', () => {
     expect(board.placeShip(ship2, 0, 8, true)).toBe(false); // out of bounds
   });
 
-  test.skip('records hits and misses correctly', () => {
+  test('records hits and misses correctly', () => {
     const ship = new Ship(2);
     board.placeShip(ship, 1, 1, true);
 
@@ -36,12 +36,12 @@ describe('Gameboard', () => {
     expect(board.missedAttacks).toEqual([[5, 5]]);
   });
 
-  test.skip('prevents attacking the same coordinate twice', () => {
+  test('prevents attacking the same coordinate twice', () => {
     expect(board.receiveAttack(0, 0).valid).toBe(true);
     expect(board.receiveAttack(0, 0).valid).toBe(false);
   });
 
-  test.skip('reports when all ships are sunk', () => {
+  test('reports when all ships are sunk', () => {
     const ship = new Ship(2);
     board.placeShip(ship, 0, 0, true);
     board.receiveAttack(0, 0);
